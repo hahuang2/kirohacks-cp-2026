@@ -1,0 +1,42 @@
+# Docker Compose configuration for ForkFinder
+# Requires Docker and Docker Compose installed
+
+version: "3.8"
+
+services:
+  app:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - DATABASE_URL=postgresql://postgres:secret@db:5432/forkfinder
+      - JWT_SECRET=${JWT_SECRET}
+      - CORS_ORIGIN=https://forkfinder.app
+    depends_on:
+      - db
+      - redis
+    # Container must restart on failure
+    restart: unless-stopped
+
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: forkfinder
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: secret
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+    ports:
+      - "5432:5432"
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    # Redis should not persist data in development
+    command: redis-server --save ""
+
+volumes:
+  pgdata:

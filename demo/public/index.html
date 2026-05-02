@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ForkFinder - Discover Great Restaurants</title>
+    <link rel="stylesheet" href="/styles/theme.css">
+    <link rel="stylesheet" href="/styles/layout.css">
+</head>
+<body>
+    <header class="site-header">
+        <h1>ForkFinder</h1>
+        <nav aria-label="Primary navigation">
+            <a href="/" aria-current="page">Home</a>
+            <a href="/search">Search</a>
+            <a href="/favorites">Favorites</a>
+            <a href="/account">Account</a>
+        </nav>
+        <label class="theme-toggle">
+            <input type="checkbox" id="dark-mode-toggle" />
+            Dark mode
+        </label>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h2>Discover your next favorite restaurant</h2>
+            <form id="search-form" role="search">
+                <input type="text" id="search-input"
+                       placeholder="Search restaurants..."
+                       aria-label="Search restaurants" />
+                <select id="cuisine-filter" aria-label="Filter by cuisine">
+                    <option value="">All cuisines</option>
+                    <option value="mexican">Mexican</option>
+                    <option value="italian">Italian</option>
+                    <option value="japanese">Japanese</option>
+                    <option value="american">American</option>
+                </select>
+                <button type="submit">Search</button>
+            </form>
+        </section>
+
+        <section id="results" class="restaurant-grid">
+            <!-- Restaurant cards rendered by JavaScript -->
+        </section>
+    </main>
+
+    <script type="module" src="/scripts/app.js"></script>
+</body>
+</html>

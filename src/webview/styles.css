@@ -1,0 +1,268 @@
+/* ContextLens Sidebar Webview Styles */
+
+:root {
+  --keep-color: #4caf50;
+  --compress-color: #ff9800;
+  --drop-color: #f44336;
+  --border-color: var(--vscode-panel-border, #444);
+  --bg-color: var(--vscode-sideBar-background, #1e1e1e);
+  --fg-color: var(--vscode-sideBar-foreground, #ccc);
+  --heading-color: var(--vscode-foreground, #fff);
+  --muted-color: var(--vscode-descriptionForeground, #999);
+  --badge-fg: #fff;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--vscode-font-family, sans-serif);
+  font-size: var(--vscode-font-size, 13px);
+  color: var(--fg-color);
+  background: var(--bg-color);
+  padding: 8px;
+  line-height: 1.5;
+}
+
+#empty-state {
+  text-align: center;
+  padding: 32px 16px;
+  color: var(--muted-color);
+}
+
+.panel {
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 12px;
+}
+
+.panel:last-child {
+  border-bottom: none;
+}
+
+h2 {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--heading-color);
+  margin-bottom: 8px;
+}
+
+/* Context Sources Panel */
+.source-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 0;
+}
+
+.source-icon {
+  font-size: 14px;
+  flex-shrink: 0;
+  width: 20px;
+  text-align: center;
+}
+
+.source-label {
+  font-weight: 600;
+  font-size: 11px;
+  text-transform: uppercase;
+  padding: 1px 6px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+.source-label.selection {
+  background: #6a1b9a;
+  color: var(--badge-fg);
+}
+
+.source-label.active_file {
+  background: #1565c0;
+  color: var(--badge-fg);
+}
+
+.source-label.open_file {
+  background: #555;
+  color: var(--badge-fg);
+}
+
+.source-path {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--muted-color);
+  font-size: 12px;
+}
+
+.source-tokens {
+  flex-shrink: 0;
+  font-size: 12px;
+  color: var(--muted-color);
+}
+
+/* Token Breakdown Panel */
+.token-total {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: var(--heading-color);
+}
+
+.token-total span {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--muted-color);
+}
+
+.token-bar-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+  font-size: 12px;
+}
+
+.token-bar-label {
+  width: 100px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.token-bar-track {
+  flex: 1;
+  height: 10px;
+  background: var(--border-color);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.token-bar-fill {
+  height: 100%;
+  border-radius: 3px;
+  background: #1e88e5;
+  transition: width 0.3s ease;
+}
+
+.token-bar-value {
+  width: 80px;
+  text-align: right;
+  flex-shrink: 0;
+  color: var(--muted-color);
+}
+
+/* Optimization Results Panel */
+.optimization-summary {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.summary-badge {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+}
+
+.summary-badge .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.dot.keep { background: var(--keep-color); }
+.dot.compress { background: var(--compress-color); }
+.dot.drop { background: var(--drop-color); }
+
+.chunk-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 0;
+  font-size: 12px;
+}
+
+.classification-badge {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 1px 6px;
+  border-radius: 3px;
+  color: var(--badge-fg);
+  flex-shrink: 0;
+}
+
+.classification-badge.keep { background: var(--keep-color); }
+.classification-badge.compress { background: var(--compress-color); }
+.classification-badge.drop { background: var(--drop-color); }
+
+.chunk-id {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--muted-color);
+}
+
+.chunk-score {
+  flex-shrink: 0;
+  color: var(--muted-color);
+}
+
+/* Final Context Preview Panel */
+.preview-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 8px;
+  font-size: 12px;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.stat-value {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--heading-color);
+}
+
+.stat-label {
+  font-size: 11px;
+  color: var(--muted-color);
+}
+
+.before-after {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: 12px;
+}
+
+.before-after .arrow {
+  color: var(--muted-color);
+}
+
+#preview-text {
+  background: var(--vscode-editor-background, #1e1e1e);
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  padding: 8px;
+  font-family: var(--vscode-editor-font-family, monospace);
+  font-size: 12px;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  max-height: 300px;
+  overflow-y: auto;
+}
